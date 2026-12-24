@@ -1,5 +1,7 @@
 # Environment variables
 .env
+.dev.vars*
+.wrangler/
 
 # Node modules
 node_modules/

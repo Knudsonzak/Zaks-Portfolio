@@ -1,5 +1,14 @@
-export async function onRequest(context) {
-  const { request, env } = context;
+export default {
+  async fetch(request, env) {
+    if (new URL(request.url).pathname !== '/send-email') {
+      return env.ASSETS.fetch(request);
+    }
+
+    return sendEmail(request, env);
+  },
+};
+
+async function sendEmail(request, env) {
 
   if (request.method !== 'POST') {
     return new Response(JSON.stringify({ success: false, message: 'Method not allowed' }), {
@@ -37,7 +46,7 @@ export async function onRequest(context) {
     return new Response(
       JSON.stringify({
         success: false,
-        message: 'Email configuration is missing. Add RESEND_API_KEY and EMAIL_USER in Cloudflare Pages settings.',
+        message: 'Email configuration is missing. Add RESEND_API_KEY and EMAIL_USER in Cloudflare Workers settings.',
       }),
       {
         status: 500,

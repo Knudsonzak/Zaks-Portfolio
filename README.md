@@ -1,6 +1,6 @@
 # Zak Knudson - Portfolio Website
 
-A modern, responsive portfolio website showcasing my projects, skills, and contact information. Built with HTML, CSS, and JavaScript, and deployed on Cloudflare Pages.
+A modern, responsive portfolio website showcasing my projects, skills, and contact information. Built with HTML, CSS, and JavaScript, and deployed on Cloudflare Workers.
 
 ## 🌐 About
 
@@ -14,7 +14,7 @@ This is my personal portfolio website where I showcase my work as a first-year s
 - **Smooth Navigation**: Clean navigation bar with scroll-to-section functionality
 - **Social Media Integration**: Links to Instagram, GitHub, and LinkedIn profiles
 - **Modern UI/UX**: Contemporary design with floating shapes and gradient animations
-- **Cloudflare Pages Function**: Handles contact form submissions without a separate server
+- **Cloudflare Worker**: Handles contact form submissions without a separate server
 
 ## 🛠️ Technologies Used
 
@@ -28,41 +28,39 @@ This is my personal portfolio website where I showcase my work as a first-year s
 - **Google Fonts (Inter)**: Clean, professional typography
 
 ### Contact form
-- **Cloudflare Pages Functions**: Serverless endpoint for the contact form
+- **Cloudflare Workers**: Serverless endpoint for the contact form
 - **Resend API**: Email service for contact form
 
 ## 📂 Project Structure
 
 ```
 Zaks-Portfolio/
-├── index.html          # Main HTML file
-├── styles.css          # Desktop styles
-├── mobile.css          # Mobile responsive styles
-├── functions/
-│   └── send-email.js   # Cloudflare Pages contact form endpoint
-├── _routes.json        # Routes requests to the Pages Function
+├── public/             # Static website files and assets
+│   ├── index.html      # Main HTML file
+│   ├── styles.css      # Desktop styles
+│   ├── mobile.css      # Mobile responsive styles
+│   ├── Profile.png     # Profile photo
+│   └── assets/         # Images and icons
+├── worker.js           # Cloudflare Worker contact endpoint
+├── wrangler.jsonc      # Worker and static asset configuration
 ├── .gitignore          # Git ignore file
-├── README.md          # Project documentation
-└── assets/            # Images and icons
-    └── assets/
-        ├── png/       # PNG images (icons, profile photo)
-        └── svg/       # SVG graphics
+└── README.md           # Project documentation
 ```
 
 ## 🚀 Getting Started
 
-### Deploy to Cloudflare Pages
+### Deploy to Cloudflare Workers
 
-1. In the Cloudflare dashboard, create a Pages project and connect this GitHub repository.
-2. Choose **None** as the framework preset, leave the build command empty, and set the build output directory to `.`.
-3. In the Pages project settings, add these environment variables for production (and preview deployments, if needed):
+1. Connect this repository to a Worker in the Cloudflare dashboard. The `name` in `wrangler.jsonc` must match that Worker.
+2. Leave the build command empty and use `npx wrangler deploy` as the deploy command.
+3. In the Worker's **Settings > Variables and Secrets**, add these runtime bindings (not build variables):
    - `EMAIL_USER`: address that should receive contact form submissions
-   - `RESEND_API_KEY`: API key from [Resend](https://resend.com)
-4. Deploy the project. Cloudflare Pages serves the site from the repository root and deploys `functions/send-email.js` as the `/send-email` endpoint.
+   - `RESEND_API_KEY`: secret API key from [Resend](https://resend.com)
+4. Commit and push your changes to trigger deployment. The Worker serves the site from `public` and handles the `/send-email` endpoint.
 
-The configured Resend sender is `onboarding@resend.dev`. For sending to recipients beyond the Resend account's allowed test recipient, configure a verified sending domain in Resend and update the `from` value in `functions/send-email.js`.
+The configured Resend sender is `onboarding@resend.dev`. For sending to recipients beyond the Resend account's allowed test recipient, configure a verified sending domain in Resend and update the `from` value in `worker.js`.
 
-To test locally with Wrangler, run `npx wrangler pages dev .` from the project root and provide the same environment variables.
+To test locally with Wrangler, run `npx wrangler dev` from the project root and provide the same runtime variables in a local `.dev.vars` file. Do not commit that file.
 
 ## 📱 Sections
 
@@ -97,7 +95,7 @@ To test locally with Wrangler, run `npx wrangler pages dev .` from the project r
 
 ## 🔒 Environment Variables
 
-Required Cloudflare Pages environment variables:
+Required Cloudflare Workers runtime variables:
 
 - `EMAIL_USER`: Email address where contact form submissions are sent
 - `RESEND_API_KEY`: API key from Resend for email functionality
