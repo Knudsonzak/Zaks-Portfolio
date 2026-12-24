@@ -1,6 +1,6 @@
 # Zak Knudson - Portfolio Website
 
-A modern, responsive portfolio website showcasing my projects, skills, and contact information. Built with HTML5, CSS3, JavaScript, and Node.js with Express.
+A modern, responsive portfolio website showcasing my projects, skills, and contact information. Built with HTML, CSS, and JavaScript, and deployed on Cloudflare Pages.
 
 ## 🌐 About
 
@@ -14,7 +14,7 @@ This is my personal portfolio website where I showcase my work as a first-year s
 - **Smooth Navigation**: Clean navigation bar with scroll-to-section functionality
 - **Social Media Integration**: Links to Instagram, GitHub, and LinkedIn profiles
 - **Modern UI/UX**: Contemporary design with floating shapes and gradient animations
-- **Server-Side Application**: Node.js/Express backend for email functionality
+- **Cloudflare Pages Function**: Handles contact form submissions without a separate server
 
 ## 🛠️ Technologies Used
 
@@ -27,11 +27,9 @@ This is my personal portfolio website where I showcase my work as a first-year s
 - **Devicon**: Developer technology icons
 - **Google Fonts (Inter)**: Clean, professional typography
 
-### Backend
-- **Node.js**: Server runtime environment
-- **Express.js**: Web application framework
+### Contact form
+- **Cloudflare Pages Functions**: Serverless endpoint for the contact form
 - **Resend API**: Email service for contact form
-- **dotenv**: Environment variable management
 
 ## 📂 Project Structure
 
@@ -40,10 +38,10 @@ Zaks-Portfolio/
 ├── index.html          # Main HTML file
 ├── styles.css          # Desktop styles
 ├── mobile.css          # Mobile responsive styles
-├── server.js           # Node.js/Express server
-├── package.json        # Node dependencies
-├── .env               # Environment variables (not committed)
-├── .gitignore         # Git ignore file
+├── functions/
+│   └── send-email.js   # Cloudflare Pages contact form endpoint
+├── _routes.json        # Routes requests to the Pages Function
+├── .gitignore          # Git ignore file
 ├── README.md          # Project documentation
 └── assets/            # Images and icons
     └── assets/
@@ -53,44 +51,18 @@ Zaks-Portfolio/
 
 ## 🚀 Getting Started
 
-### Prerequisites
+### Deploy to Cloudflare Pages
 
-- Node.js (v14 or higher)
-- npm (comes with Node.js)
-- A Resend API key (free tier available at [resend.com](https://resend.com))
+1. In the Cloudflare dashboard, create a Pages project and connect this GitHub repository.
+2. Choose **None** as the framework preset, leave the build command empty, and set the build output directory to `.`.
+3. In the Pages project settings, add these environment variables for production (and preview deployments, if needed):
+   - `EMAIL_USER`: address that should receive contact form submissions
+   - `RESEND_API_KEY`: API key from [Resend](https://resend.com)
+4. Deploy the project. Cloudflare Pages serves the site from the repository root and deploys `functions/send-email.js` as the `/send-email` endpoint.
 
-### Installation
+The configured Resend sender is `onboarding@resend.dev`. For sending to recipients beyond the Resend account's allowed test recipient, configure a verified sending domain in Resend and update the `from` value in `functions/send-email.js`.
 
-1. Clone the repository:
-```bash
-git clone https://github.com/Knudsonzak/Zaks-Portfolio.git
-```
-
-2. Navigate to the project directory:
-```bash
-cd Zaks-Portfolio
-```
-
-3. Install dependencies:
-```bash
-npm install
-```
-
-4. Create a `.env` file in the root directory:
-```env
-EMAIL_USER=your-email@gmail.com
-RESEND_API_KEY=your-resend-api-key
-```
-
-5. Start the server:
-```bash
-npm start
-```
-
-6. Open your browser and navigate to:
-```
-http://localhost:3000
-```
+To test locally with Wrangler, run `npx wrangler pages dev .` from the project root and provide the same environment variables.
 
 ## 📱 Sections
 
@@ -125,11 +97,10 @@ http://localhost:3000
 
 ## 🔒 Environment Variables
 
-Required environment variables:
+Required Cloudflare Pages environment variables:
 
 - `EMAIL_USER`: Email address where contact form submissions are sent
 - `RESEND_API_KEY`: API key from Resend for email functionality
-- `PORT`: Server port (default: 3000)
 
 ## 📧 Contact
 
